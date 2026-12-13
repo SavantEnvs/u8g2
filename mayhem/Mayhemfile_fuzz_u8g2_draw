@@ -1,0 +1,9 @@
+project: savantenvs/u8g2
+target: fuzz_u8g2_draw
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_u8g2_draw/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build/fuzz/fuzz_u8g2_draw
+    libfuzzer: true
+    timeout: 10

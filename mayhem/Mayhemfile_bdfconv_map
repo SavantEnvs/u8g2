@@ -1,0 +1,9 @@
+project: savantenvs/u8g2
+target: bdfconv_map
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/bdfconv_map/testsuite
+# mayhem-lint: ok-image-path  (tom-thumb.bdf is a read-only INPUT font from the tree, not an output)
+cmds:
+  - cmd: /mayhem/mayhem/build/fuzz/bdfconv -f 1 -M @@ -n x -o /dev/null /mayhem/tools/font/bdf/tom-thumb.bdf
+    timeout: 10

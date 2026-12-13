@@ -1,0 +1,8 @@
+project: savantenvs/u8g2
+target: bdfconv
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/bdfconv/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build/fuzz/bdfconv -f 1 -b 0 -m * -n x -o /dev/null -k /dev/null @@
+    timeout: 10

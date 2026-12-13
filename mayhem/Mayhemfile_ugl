@@ -1,0 +1,8 @@
+project: savantenvs/u8g2
+target: ugl
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/ugl/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build/fuzz/ugl @@
+    timeout: 10

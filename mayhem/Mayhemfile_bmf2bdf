@@ -1,0 +1,8 @@
+project: savantenvs/u8g2
+target: bmf2bdf
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/bmf2bdf/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build/fuzz/bmf2bdf -p -u @@
+    timeout: 10

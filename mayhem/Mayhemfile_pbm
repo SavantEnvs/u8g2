@@ -1,0 +1,8 @@
+project: savantenvs/u8g2
+target: pbm
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/pbm/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build/fuzz/pbm @@
+    timeout: 10

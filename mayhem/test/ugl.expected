@@ -1,0 +1,102 @@
+file 'test.ugl'
+2: start procedure 'main' (args=0)
+3: parse procedure 'print'
+3: BC constant value 0
+3: BC call buildin 'print'
+3: BC jump on zero, label idx=1
+4: parse procedure 'print'
+4: BC constant value 123
+4: BC toplevel call buildin 'print'
+5: BC branch, label .else11, idx=2
+6: parse procedure 'print'
+6: BC constant value 999
+6: BC toplevel call buildin 'print'
+8: parse procedure 'print'
+8: parse procedure 'test'
+8: BC constant value 0
+8: BC constant value 777
+8: BC call bytecode 'test' with 1 arg(s)
+8: BC toplevel call buildin 'print'
+9: parse procedure 'print'
+9: parse procedure 'add'
+9: BC constant value 3
+9: BC constant value 4
+9: BC call buildin 'add'
+9: BC toplevel call buildin 'print'
+10: BC return from procedure
+15: start procedure 'test' (args=0)
+17: parse procedure 'a'
+17: BC constant value 2
+17: parse procedure 'a'
+17: BC constant value 1
+17: BC call buildin 'a'
+17: BC toplevel call buildin 'a'
+18: parse procedure 'print'
+18: parse procedure 'a'
+18: BC constant value 2
+18: BC call buildin 'a'
+18: BC toplevel call buildin 'print'
+19: parse procedure 'print'
+19: parse procedure 'a'
+19: BC constant value 1
+19: BC call buildin 'a'
+19: BC toplevel call buildin 'print'
+20: parse procedure 'print'
+20: parse procedure 'a'
+20: BC constant value 0
+20: BC call buildin 'a'
+20: BC toplevel call buildin 'print'
+21: parse procedure 'return'
+21: BC constant value 888
+21: BC toplevel call buildin 'return'
+22: BC return from procedure
+Resolve start=ADDR, end=ADDR
+Resolve bytecode len=63
+Resolve pos=ADDR, cmd=3f
+Resolve pos=ADDR, cmd=0f
+Resolve pos=ADDR, cmd=01
+Resolve pos=ADDR, cmd=5f
+Resolve JUMP '.if4'
+Resolve pos=ADDR, cmd=00
+Resolve pos=ADDR, cmd=02
+Resolve pos=ADDR, cmd=03
+Resolve BRANCH '.else11' (idx=2)
+Resolve BRANCH delta=0x004
+Resolve pos=ADDR, cmd=30
+Resolve pos=ADDR, cmd=02
+Resolve pos=ADDR, cmd=0f
+Resolve pos=ADDR, cmd=30
+Resolve pos=ADDR, cmd=16
+Resolve CALL Procedre 'test'  pos=34
+Resolve pos=ADDR, cmd=02
+Resolve pos=ADDR, cmd=00
+Resolve pos=ADDR, cmd=00
+Resolve pos=ADDR, cmd=01
+Resolve pos=ADDR, cmd=02
+Resolve pos=ADDR, cmd=3f
+Resolve pos=ADDR, cmd=05
+Resolve pos=ADDR, cmd=00
+Resolve pos=ADDR, cmd=1f
+Resolve pos=ADDR, cmd=01
+Resolve pos=ADDR, cmd=02
+Resolve pos=ADDR, cmd=00
+Resolve pos=ADDR, cmd=01
+Resolve pos=ADDR, cmd=02
+Resolve pos=ADDR, cmd=1f
+Resolve pos=ADDR, cmd=01
+Resolve pos=ADDR, cmd=02
+Resolve pos=ADDR, cmd=0f
+Resolve pos=ADDR, cmd=01
+Resolve pos=ADDR, cmd=02
+Resolve pos=ADDR, cmd=30
+Resolve pos=ADDR, cmd=02
+Resolve pos=ADDR, cmd=3f
+00000 000 0x3f RETURN to exit 
+arg stack:  0 
+return stack:  0 
+unsigned char code[] =
+  "\x3f\x0f\x01\x05\x5f\x00\x0d\x00\x7b\x02\x05\x03\x04\x30\xe7\x02"
+  "\x05\x0f\x30\x09\x16\x00\x22\x02\x05\x00\x03\x00\x04\x01\x04\x02"
+  "\x05\x3f\x05\x00\x02\x1f\x01\x02\x02\x03\x00\x02\x01\x02\x02\x05"
+  "\x1f\x01\x02\x02\x05\x0f\x01\x02\x02\x05\x30\x78\x02\x01\x3f";
+

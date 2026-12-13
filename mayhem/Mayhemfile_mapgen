@@ -1,0 +1,8 @@
+project: savantenvs/u8g2
+target: mapgen
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mapgen/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/build/fuzz/mapgen -o /dev/null @@
+    timeout: 10
